@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML-Showcase · Was heute im Browser möglich ist</title>
+  <meta name="description" content="Interaktive Demo-Seite: JavaScript, Python (PyScript), WebAssembly, Lua, Markdown, Mathematik, 3D, Diagramme, Web Audio und mehr – alles direkt im Browser." />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- PyScript: führt echtes Python im Browser aus (Pyodide/WebAssembly).
+       Wird hier eingebunden, damit die Python-Demo weiter unten lebt. -->
+  <link rel="stylesheet" href="https://pyscript.net/releases/2024.11.1/core.css" />
+  <script type="module" src="https://pyscript.net/releases/2024.11.1/core.js"></script>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="dot"></div>
+      <div>
+        <h1>HTML-Showcase</h1>
+        <small>Was der Browser heute kann · v1</small>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="group">Einstieg</div>
+      <a href="#sec-intro"><span class="ico">🏠</span> Überblick</a>
+      <a href="#sec-image"><span class="ico">🖼️</span> Bilder (PNG)</a>
+
+      <div class="group">Skriptsprachen im Browser</div>
+      <a href="#sec-js"><span class="ico">🟨</span> JavaScript</a>
+      <a href="#sec-python"><span class="ico">🐍</span> Python (PyScript)</a>
+      <a href="#sec-wasm"><span class="ico">⚙️</span> WebAssembly</a>
+      <a href="#sec-lua"><span class="ico">🌙</span> Lua (Wasmoon)</a>
+
+      <div class="group">Bibliotheken &amp; Plugins</div>
+      <a href="#sec-markdown"><span class="ico">📝</span> Markdown</a>
+      <a href="#sec-math"><span class="ico">∑</span> Mathematik (KaTeX)</a>
+      <a href="#sec-chart"><span class="ico">📊</span> Diagramme (Chart.js)</a>
+      <a href="#sec-three"><span class="ico">🧊</span> 3D / WebGL (Three.js)</a>
+
+      <div class="group">Native Browser-APIs</div>
+      <a href="#sec-audio"><span class="ico">🔊</span> Web Audio</a>
+      <a href="#sec-svg"><span class="ico">✒️</span> SVG (ohne JS)</a>
+
+      <div class="group">Meta</div>
+      <a href="#sec-structure"><span class="ico">🗂️</span> Dateistruktur</a>
+    </nav>
+  </aside>
+
+  <!-- ===================== CONTENT ===================== -->
+  <main class="content">
+
+    <!-- HERO mit eingebundenem PNG -->
+    <header class="hero">
+      <img class="banner" src="assets/banner.png" alt="Abstraktes Farbverlaufs-Banner des HTML-Showcase" />
+      <div class="hero-text">
+        <h2>Was heute mit&nbsp;HTML möglich ist</h2>
+        <p>Eine interaktive Erklärseite. Jede Sektion zeigt eine Technologie –
+           kurz erklärt, live ausprobierbar und mit Blick in den Quellcode.</p>
+        <div class="badges">
+          <span class="badge">JavaScript</span>
+          <span class="badge">Python · WASM</span>
+          <span class="badge">Lua</span>
+          <span class="badge">3D · WebGL</span>
+          <span class="badge">Audio</span>
+          <span class="badge">Markdown</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================== ÜBERBLICK ===================== -->
+    <section class="section" id="sec-intro">
+      <div class="container">
+        <h3>🏠 Überblick</h3>
+        <p class="lead">
+          Der Browser ist längst eine vollwertige Laufzeitumgebung. Über
+          <strong>WebAssembly</strong> laufen heute sogar Sprachen wie Python, Lua, Ruby oder
+          C/Rust direkt im Tab – ohne Server, ohne Installation. Diese Seite ist eine
+          lebende Demo: Scrolle durch, probiere die Kacheln aus und klappe jeweils den
+          „Quellcode ansehen“-Bereich auf, um die Umsetzung zu sehen.
+        </p>
+
+        <div class="card">
+          <table>
+            <thead>
+              <tr><th>Technologie</th><th>Läuft via</th><th>Wofür</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>JavaScript</code></td><td>nativ</td><td>Interaktivität, DOM, Canvas, alles</td></tr>
+              <tr><td><code>Python</code></td><td>PyScript / Pyodide (WASM)</td><td>Daten, Wissenschaft, Lehre</td></tr>
+              <tr><td><code>WebAssembly</code></td><td>nativ (Bytecode)</td><td>Performance-Kernels aus C/Rust/Go</td></tr>
+              <tr><td><code>Lua</code></td><td>Wasmoon (WASM)</td><td>Einbettbares Skripting</td></tr>
+              <tr><td><code>Markdown</code></td><td>marked.js</td><td>Inhalte von Layout trennen</td></tr>
+              <tr><td><code>LaTeX</code></td><td>KaTeX</td><td>Formelsatz</td></tr>
+              <tr><td><code>WebGL</code></td><td>Three.js</td><td>3D-Grafik &amp; Spiele</td></tr>
+              <tr><td><code>Web Audio</code></td><td>nativ</td><td>Klangsynthese, Musik-Apps</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Hinweis: Die externen Bibliotheken werden zur Laufzeit von einem
+            CDN geladen. Diese Demoseite braucht im Browser also eine Internetverbindung.
+            Schlägt eine CDN fehl, zeigt die jeweilige Kachel eine Meldung – der Rest läuft weiter.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BILD / PNG ===================== -->
+    <section class="section" id="sec-image">
+      <div class="container">
+        <h3>🖼️ Bilder einbinden (PNG &amp; Co.)</h3>
+        <p class="lead">Der Klassiker: ein Rasterbild per <code>&lt;img&gt;</code>. Das Banner
+          oben ist die Datei <code>assets/banner.png</code> – interessant daran: sie wurde
+          komplett mit der Python-Standardbibliothek erzeugt (siehe <code>tools/make_logo.py</code>),
+          ohne Bildbearbeitungsprogramm.</p>
+        <div class="card grid-2">
+          <div>
+            <div class="demo-head"><h4>Das eingebundene PNG</h4><span class="pill">statisch</span></div>
+            <img src="assets/banner.png" alt="banner.png" style="width:100%;border-radius:10px" />
+          </div>
+          <div>
+            <div class="demo-head"><h4>Gängige Bild-/Medienformate im Web</h4></div>
+            <table>
+              <tr><td><code>.png</code></td><td>verlustfrei, Transparenz</td></tr>
+              <tr><td><code>.jpg</code></td><td>Fotos, klein</td></tr>
+              <tr><td><code>.webp / .avif</code></td><td>modern, sehr effizient</td></tr>
+              <tr><td><code>.svg</code></td><td>Vektor, skaliert verlustfrei</td></tr>
+              <tr><td><code>.gif / .mp4</code></td><td>Animation / Video</td></tr>
+            </table>
+          </div>
+        </div>
+        <details class="code">
+          <summary>Quellcode ansehen</summary>
+<pre><code>&lt;img src="assets/banner.png" alt="Banner"&gt;
+&lt;!-- moderne Variante mit Fallbacks: --&gt;
+&lt;picture&gt;
+  &lt;source srcset="bild.avif" type="image/avif"&gt;
+  &lt;source srcset="bild.webp" type="image/webp"&gt;
+  &lt;img src="bild.png" alt="…"&gt;
+&lt;/picture&gt;</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================== JAVASCRIPT ===================== -->
+    <section class="section" id="sec-js">
+      <div class="container">
+        <h3>🟨 JavaScript</h3>
+        <p class="lead">Die Muttersprache des Webs – nativ in jedem Browser. Hier eine
+          Partikel-Animation auf einem <code>&lt;canvas&gt;</code>, in Echtzeit per
+          <code>requestAnimationFrame</code> berechnet. Komplett ohne Bibliothek.</p>
+        <div class="tag-row"><span class="tag">Canvas 2D</span><span class="tag">requestAnimationFrame</span><span class="tag">DOM-Events</span></div>
+        <div class="card">
+          <div class="demo-head"><h4>Partikel-Feld</h4><span class="pill">live · nativ</span></div>
+          <canvas id="js-canvas" width="900" height="280"></canvas>
+          <div class="controls">
+            <label>Partikel: <input type="range" id="js-count" min="10" max="120" value="55" /></label>
+          </div>
+          <div class="output" id="js-out"></div>
+        </div>
+        <details class="code"><summary>Quellcode ansehen (js/demos.js → initJS)</summary>
+<pre><code>const ctx = canvas.getContext("2d");
+function tick() {
+  ctx.fillStyle = "rgba(10,12,24,0.35)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  for (const p of particles) { p.x += p.vx; p.y += p.vy; /* … */ }
+  requestAnimationFrame(tick);
+}
+tick();</code></pre></details>
+      </div>
+    </section>
+
+    <!-- ===================== PYTHON ===================== -->
+    <section class="section" id="sec-python">
+      <div class="container">
+        <h3>🐍 Python im Browser (PyScript)</h3>
+        <p class="lead">Ja – <strong>Python läuft direkt im Browser</strong>. PyScript lädt den
+          Python-Interpreter <em>Pyodide</em>, der nach WebAssembly kompiliert wurde. Der
+          folgende Code ist echtes Python und wird clientseitig ausgeführt.</p>
+        <div class="tag-row"><span class="tag">PyScript</span><span class="tag">Pyodide</span><span class="tag">WebAssembly</span></div>
+        <div class="card">
+          <div class="demo-head"><h4>Primzahlen rechnen – in Python</h4><span class="pill">live · Python</span></div>
+          <div class="controls">
+            <label>Bis zur Zahl: <input type="number" id="py-n" value="30" min="2" max="500" /></label>
+            <button class="btn" id="py-btn">In Python berechnen</button>
+          </div>
+          <div class="output" id="py-out">
+            <span class="loader"><span class="spinner"></span>Python-Laufzeit (Pyodide) wird beim ersten Mal geladen…</span>
+          </div>
+
+          <!-- Echtes Python, von PyScript ausgeführt -->
+          <script type="py">
+from pyscript import document, when
+
+@when("click", "#py-btn")
+def berechne(evt=None):
+    n = int(document.querySelector("#py-n").value)
+    primes = [x for x in range(2, n + 1)
+              if all(x % d for d in range(2, int(x ** 0.5) + 1))]
+    out = document.querySelector("#py-out")
+    out.innerText = (f"Primzahlen bis {n} ({len(primes)} Stück):\n"
+                     + ", ".join(map(str, primes))
+                     + "\n\n→ berechnet von Python, direkt im Browser.")
+
+# Startmeldung sobald die Laufzeit bereit ist
+document.querySelector("#py-out").innerText = "Python ist bereit ✓  – jetzt auf „In Python berechnen“ klicken."
+          </script>
+        </div>
+        <details class="code"><summary>Quellcode ansehen</summary>
+<pre><code>&lt;script type="module" src="https://pyscript.net/releases/2024.11.1/core.js"&gt;&lt;/script&gt;
+
+&lt;script type="py"&gt;
+from pyscript import document, when
+
+@when("click", "#py-btn")
+def berechne(evt=None):
+    n = int(document.querySelector("#py-n").value)
+    primes = [x for x in range(2, n + 1)
+              if all(x % d for d in range(2, int(x ** 0.5) + 1))]
+    document.querySelector("#py-out").innerText = str(primes)
+&lt;/script&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <!-- ===================== WEBASSEMBLY ===================== -->
+    <section class="section" id="sec-wasm">
+      <div class="container">
+        <h3>⚙️ WebAssembly (WASM)</h3>
+        <p class="lead">WebAssembly ist ein portables Bytecode-Format. Sprachen wie C, C++,
+          Rust oder Go kompilieren dorthin und laufen dann <em>nahezu nativ schnell</em> im
+          Browser. Unten ist ein <strong>von Hand erzeugtes</strong> 41-Byte-WASM-Modul, das eine
+          Funktion <code>add(a, b)</code> exportiert.</p>
+        <div class="tag-row"><span class="tag">WebAssembly.instantiate</span><span class="tag">Bytecode</span></div>
+        <div class="card">
+          <div class="demo-head"><h4>add(a, b) – als echter WASM-Bytecode</h4><span class="pill">live · WASM</span></div>
+          <div class="controls">
+            <label>a <input type="number" id="wasm-a" value="40" style="width:90px" /></label>
+            <label>b <input type="number" id="wasm-b" value="2" style="width:90px" /></label>
+          </div>
+          <div class="output" id="wasm-out"></div>
+        </div>
+        <details class="code"><summary>Quellcode ansehen (die rohen WASM-Bytes)</summary>
+<pre><code>// Gültiges WASM-Modul, das add(i32,i32)-&gt;i32 exportiert:
+const bytes = new Uint8Array([
+  0x00,0x61,0x73,0x6d, 0x01,0x00,0x00,0x00, // "\0asm" + Version
+  0x01,0x07,0x01,0x60,0x02,0x7f,0x7f,0x01,0x7f, // Typ (i32,i32)-&gt;i32
+  0x03,0x02,0x01,0x00,                          // Funktion
+  0x07,0x07,0x01,0x03,0x61,0x64,0x64,0x00,0x00, // Export "add"
+  0x0a,0x09,0x01,0x07,0x00,0x20,0x00,0x20,0x01,0x6a,0x0b, // local.get,local.get,i32.add
+]);
+const { instance } = await WebAssembly.instantiate(bytes);
+instance.exports.add(40, 2); // =&gt; 42</code></pre></details>
+      </div>
+    </section>
+
+    <!-- ===================== LUA ===================== -->
+    <section class="section" id="sec-lua">
+      <div class="container">
+        <h3>🌙 Lua (Wasmoon)</h3>
+        <p class="lead">Lua – beliebt als Einbettungssprache (Spiele, Konfiguration) – läuft
+          über <strong>Wasmoon</strong> ebenfalls per WebAssembly im Browser. Bearbeite den Code
+          und führe ihn aus:</p>
+        <div class="tag-row"><span class="tag">Wasmoon</span><span class="tag">WebAssembly</span><span class="tag">ES-Modul-Import</span></div>
+        <div class="card">
+          <div class="demo-head"><h4>Lua-Konsole</h4><span class="pill">live · Lua</span></div>
+          <textarea id="lua-code" rows="6">-- Lua direkt im Browser
+local function gruss(name)
+  return "Hallo " .. name .. " aus Lua!"
+end
+print(gruss("Welt"))
+local s = 0
+for i = 1, 10 do s = s + i end
+print("Summe 1..10 =", s)</textarea>
+          <div class="controls"><button class="btn" id="lua-run">▶ Lua ausführen</button></div>
+          <div class="output" id="lua-out">Bereit. Klicke „Lua ausführen“.</div>
+        </div>
+        <details class="code"><summary>Quellcode ansehen</summary>
+<pre><code>const { LuaFactory } = await import(
+  "https://cdn.jsdelivr.net/npm/wasmoon@1.16.0/+esm");
+const lua = await new LuaFactory().createEngine();
+lua.global.set("print", (...a) =&gt; output(a.join("\t")));
+await lua.doString(userCode);</code></pre></details>
+      </div>
+    </section>
+
+    <!-- ===================== MARKDOWN ===================== -->
+    <section class="section" id="sec-markdown">
+      <div class="container">
+        <h3>📝 Markdown rendern</h3>
+        <p class="lead">Inhalte als <code>.md</code>-Datei pflegen, im Browser zu HTML rendern:
+          Hier wird <code>content/markdown-demo.md</code> per <code>fetch()</code> geladen, mit
+          <strong>marked.js</strong> umgewandelt und Codeblöcke mit <strong>highlight.js</strong> eingefärbt.</p>
+        <div class="tag-row"><span class="tag">marked.js</span><span class="tag">highlight.js</span><span class="tag">fetch()</span></div>
+        <div class="card">
+          <div class="demo-head"><h4>content/markdown-demo.md → HTML</h4><span class="pill">live</span></div>
+          <div class="output" id="md-output" style="min-height:120px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MATHEMATIK ===================== -->
+    <section class="section" id="sec-math">
+      <div class="container">
+        <h3>∑ Mathematik mit KaTeX</h3>
+        <p class="lead">Schöner Formelsatz im Browser: Gib LaTeX ein, KaTeX rendert es live.</p>
+        <div class="tag-row"><span class="tag">KaTeX</span><span class="tag">LaTeX</span></div>
+        <div class="card">
+          <div class="demo-head"><h4>LaTeX-Editor</h4><span class="pill">live</span></div>
+          <input type="text" id="math-input" style="width:100%"
+                 value="f(x) = \int_{-\infty}^{\infty} \hat{f}(\xi)\,e^{2\pi i \xi x}\,d\xi" />
+          <div class="output" id="math-out" style="font-size:18px;color:#fff"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CHART ===================== -->
+    <section class="section" id="sec-chart">
+      <div class="container">
+        <h3>📊 Diagramme mit Chart.js</h3>
+        <p class="lead">Datenvisualisierung ist eine der häufigsten Plugin-Aufgaben. Chart.js
+          zeichnet auf ein <code>&lt;canvas&gt;</code>.</p>
+        <div class="tag-row"><span class="tag">Chart.js</span><span class="tag">Canvas</span></div>
+        <div class="card">
+          <div class="demo-head"><h4>Wochenstatistik</h4><span class="pill">live</span></div>
+          <canvas id="chart-canvas" height="140"></canvas>
+          <div class="controls"><button class="btn ghost" id="chart-refresh">🎲 Neue Zufallsdaten</button></div>
+          <div class="output" id="chart-out" style="min-height:0"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3D ===================== -->
+    <section class="section" id="sec-three">
+      <div class="container">
+        <h3>🧊 3D &amp; WebGL mit Three.js</h3>
+        <p class="lead">Über die WebGL-API rendert der Browser hardwarebeschleunigte 3D-Grafik.
+          Three.js macht das bequem – hier ein rotierender Körper mit Beleuchtung.</p>
+        <div class="tag-row"><span class="tag">Three.js</span><span class="tag">WebGL</span><span class="tag">ES-Modul</span></div>
+        <div class="card">
+          <div class="demo-head"><h4>Rotierendes Ikosaeder</h4><span class="pill">live · WebGL</span></div>
+          <div id="three-mount" style="width:100%;height:280px;border-radius:10px;overflow:hidden"></div>
+          <div class="output" id="three-out" style="min-height:0"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== WEB AUDIO ===================== -->
+    <section class="section" id="sec-audio">
+      <div class="container">
+        <h3>🔊 Klang erzeugen mit der Web Audio API</h3>
+        <p class="lead">Der Browser kann Audio nicht nur abspielen, sondern auch
+          <em>synthetisieren</em>. Hier ein einfacher Oszillator – nativ, ohne Bibliothek.</p>
+        <div class="tag-row"><span class="tag">AudioContext</span><span class="tag">OscillatorNode</span></div>
+        <div class="card">
+          <div class="demo-head"><h4>Mini-Synthesizer</h4><span class="pill">live · nativ</span></div>
+          <div class="controls">
+            <button class="btn" id="audio-play">▶ Ton abspielen</button>
+            <label>Frequenz <input type="range" id="audio-freq" min="80" max="900" value="220" /></label>
+            <label>Wellenform
+              <select id="audio-wave">
+                <option value="sine">sine</option>
+                <option value="square">square</option>
+                <option value="sawtooth">sawtooth</option>
+                <option value="triangle">triangle</option>
+              </select>
+            </label>
+          </div>
+          <div class="output" id="audio-out"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SVG ===================== -->
+    <section class="section" id="sec-svg">
+      <div class="container">
+        <h3>✒️ SVG – Vektorgrafik &amp; Animation ganz ohne JavaScript</h3>
+        <p class="lead">SVG ist Teil von HTML: skalierbare Grafik, direkt im Markup, animierbar
+          per CSS/SMIL. Die folgende Grafik bewegt sich rein deklarativ – kein JavaScript.</p>
+        <div class="tag-row"><span class="tag">Inline-SVG</span><span class="tag">SMIL</span><span class="tag">CSS-Animation</span></div>
+        <div class="card" style="display:flex;justify-content:center">
+          <svg width="320" height="200" viewBox="0 0 320 200" role="img" aria-label="Animierte SVG-Grafik">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#7c3aed"/>
+                <stop offset="100%" stop-color="#10b9b5"/>
+              </linearGradient>
+            </defs>
+            <rect width="320" height="200" rx="12" fill="#0a0c18"/>
+            <polygon points="160,40 280,160 40,160" fill="url(#g)" opacity="0.85">
+              <animateTransform attributeName="transform" type="rotate"
+                from="0 160 120" to="360 160 120" dur="9s" repeatCount="indefinite"/>
+            </polygon>
+            <circle cx="160" cy="120" r="20" fill="#f59e0b">
+              <animate attributeName="r" values="20;34;20" dur="2s" repeatCount="indefinite"/>
+            </circle>
+          </svg>
+        </div>
+        <details class="code"><summary>Quellcode ansehen</summary>
+<pre><code>&lt;polygon points="160,40 280,160 40,160" fill="url(#g)"&gt;
+  &lt;animateTransform attributeName="transform" type="rotate"
+    from="0 160 120" to="360 160 120" dur="9s" repeatCount="indefinite"/&gt;
+&lt;/polygon&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <!-- ===================== DATEISTRUKTUR ===================== -->
+    <section class="section" id="sec-structure">
+      <div class="container">
+        <h3>🗂️ Dateistruktur dieses Projekts</h3>
+        <p class="lead">So ist der Showcase aufgebaut – jede Datei hat eine klare Aufgabe, damit
+          du die Umsetzung gut nachvollziehen kannst.</p>
+        <div class="card">
+          <div class="tree">
+<span class="d">html-showcase/</span>
+├─ <span class="f">index.html</span>            <span class="c"># diese Seite – alle Sektionen &amp; Erklärungen</span>
+├─ <span class="f">README.md</span>             <span class="c"># Projektbeschreibung &amp; Anleitung</span>
+├─ <span class="d">css/</span>
+│   └─ <span class="f">style.css</span>         <span class="c"># komplettes Layout (Grid, Variablen, :has())</span>
+├─ <span class="d">js/</span>
+│   ├─ <span class="f">app.js</span>            <span class="c"># Navigation &amp; Scroll-Spy (klassisches Skript)</span>
+│   └─ <span class="f">demos.js</span>          <span class="c"># alle interaktiven Demos (ES-Modul, lazy load)</span>
+├─ <span class="d">content/</span>
+│   └─ <span class="f">markdown-demo.md</span>  <span class="c"># wird live zu HTML gerendert</span>
+├─ <span class="d">assets/</span>
+│   └─ <span class="f">banner.png</span>        <span class="c"># eingebundenes Bild (Hero)</span>
+├─ <span class="d">tools/</span>
+│   └─ <span class="f">make_logo.py</span>      <span class="c"># erzeugt banner.png (reine Python-Stdlib)</span>
+└─ <span class="d">docs/</span>
+    └─ <span class="f">TECHNOLOGIEN.md</span>    <span class="c"># Nachschlagewerk zu allen Technologien</span>
+          </div>
+          <p class="note">Tipp: <code>index.html</code> einfach im Browser öffnen. Für die
+            <code>fetch()</code>-Demo (Markdown) am besten über einen lokalen Server starten,
+            z.&nbsp;B. <code>python3 -m http.server</code> und dann
+            <code>http://localhost:8000</code> aufrufen.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer container">
+      HTML-Showcase · Version 1 · erstellt als interaktive Erklärseite ·
+      <span id="year"></span>
+    </footer>
+
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+<script type="module" src="js/demos.js"></script>
+</body>
+</html>
