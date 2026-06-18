@@ -46,6 +46,18 @@
       <a href="#sec-audio"><span class="ico">🔊</span> Web Audio</a>
       <a href="#sec-svg"><span class="ico">✒️</span> SVG (ohne JS)</a>
 
+      <div class="group">Eingabe &amp; Interaktion</div>
+      <a href="#sec-input"><span class="ico">🖱️</span> Maus / Touch / Tastatur</a>
+      <a href="#sec-speech"><span class="ico">🗣️</span> Sprachausgabe</a>
+
+      <div class="group">Daten &amp; Web</div>
+      <a href="#sec-api"><span class="ico">🌐</span> Live-API (fetch)</a>
+      <a href="#sec-storage"><span class="ico">💾</span> Browser-Datenbank</a>
+      <a href="#sec-links"><span class="ico">🔗</span> Verlinken &amp; Teilen</a>
+
+      <div class="group">Erweitern</div>
+      <a href="#sec-webcomponent"><span class="ico">🧩</span> Web Components</a>
+
       <div class="group">Meta</div>
       <a href="#sec-structure"><span class="ico">🗂️</span> Dateistruktur</a>
     </nav>
@@ -405,6 +417,146 @@ await lua.doString(userCode);</code></pre></details>
       </div>
     </section>
 
+    <!-- ===================== EINGABE: MAUS/TOUCH/TASTATUR ===================== -->
+    <section class="section" id="sec-input">
+      <div class="container">
+        <h3>🖱️ Eingabe: Maus, Touch, Stift &amp; Tastatur</h3>
+        <p class="lead">Moderne Browser bündeln Maus, Finger und Stift in einer einzigen
+          <strong>Pointer-Events-API</strong> – inklusive Druckstärke und Mehrfinger-Touch. Tastatur-Eingaben
+          kommen über <code>keydown</code>. Bewege dich im Feld und drücke Tasten:</p>
+        <div class="tag-row"><span class="tag">Pointer Events</span><span class="tag">Touch &amp; Pen</span><span class="tag">keydown</span><span class="tag">Druck</span></div>
+        <div class="card">
+          <div class="demo-head"><h4>Interaktives Eingabe-Feld</h4><span class="pill">live · nativ</span></div>
+          <canvas id="input-pad" width="900" height="240" style="touch-action:none;cursor:crosshair"></canvas>
+          <div class="output" id="input-info">Bewege Maus/Finger über das Feld …</div>
+          <div class="output" id="input-key" style="margin-top:8px">Drücke eine Taste …</div>
+        </div>
+        <details class="code"><summary>Quellcode ansehen</summary>
+<pre><code>pad.addEventListener("pointermove", (e) =&gt; {
+  // e.pointerType: "mouse" | "touch" | "pen"
+  // e.pressure, e.buttons, mehrere e.pointerId gleichzeitig (Multitouch)
+});
+window.addEventListener("keydown", (e) =&gt; {
+  console.log(e.key, e.code, e.ctrlKey, e.shiftKey);
+});</code></pre></details>
+      </div>
+    </section>
+
+    <!-- ===================== SPRACHAUSGABE ===================== -->
+    <section class="section" id="sec-speech">
+      <div class="container">
+        <h3>🗣️ Sprachausgabe (Web Speech API)</h3>
+        <p class="lead">Der Browser kann Text vorlesen – nativ, ohne Bibliothek. Gib etwas ein,
+          wähle eine Stimme und lass es vorlesen.</p>
+        <div class="tag-row"><span class="tag">speechSynthesis</span><span class="tag">Text-to-Speech</span><span class="tag">nativ</span></div>
+        <div class="card">
+          <div class="demo-head"><h4>Text vorlesen lassen</h4><span class="pill">live · nativ</span></div>
+          <textarea id="speech-text" rows="2">Hallo! Dieser Text wird direkt vom Browser vorgelesen.</textarea>
+          <div class="controls">
+            <label>Stimme <select id="speech-voice"></select></label>
+            <button class="btn" id="speech-btn">🔊 Vorlesen</button>
+          </div>
+          <div class="output" id="speech-out"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LIVE-API ===================== -->
+    <section class="section" id="sec-api">
+      <div class="container">
+        <h3>🌐 Live-Daten von einer API holen (fetch)</h3>
+        <p class="lead">Mit <code>fetch()</code> holt die Seite Daten von einer Web-API. Hier wird
+          die echte <strong>GitHub-REST-API</strong> abgefragt – gib ein beliebiges
+          <code>owner/repo</code> ein und sieh Live-Infos (Sterne, Forks, …).</p>
+        <div class="tag-row"><span class="tag">fetch()</span><span class="tag">REST-API</span><span class="tag">JSON</span><span class="tag">async/await</span></div>
+        <div class="card">
+          <div class="demo-head"><h4>GitHub-Repo abfragen</h4><span class="pill">live</span></div>
+          <div class="controls">
+            <input type="text" id="api-repo" value="torvalds/linux" placeholder="owner/repo" style="flex:1;min-width:180px" />
+            <button class="btn" id="api-btn">📡 Daten laden</button>
+          </div>
+          <div class="output" id="api-out">Repo eingeben und „Daten laden“ – z. B. <code>microsoft/vscode</code>.</div>
+        </div>
+        <details class="code"><summary>Quellcode ansehen</summary>
+<pre><code>const res = await fetch("https://api.github.com/repos/" + repo);
+const data = await res.json();
+console.log(data.stargazers_count, data.forks_count);</code></pre></details>
+      </div>
+    </section>
+
+    <!-- ===================== BROWSER-DATENBANK ===================== -->
+    <section class="section" id="sec-storage">
+      <div class="container">
+        <h3>💾 Daten speichern im Browser (Datenbank)</h3>
+        <p class="lead">Der Browser bringt eigene Speicher mit – ganz ohne Server. <strong>localStorage</strong>
+          legt Daten dauerhaft ab (übersteht das Neuladen und Schließen). Für größere/strukturierte
+          Daten gibt es <strong>IndexedDB</strong>. Probier’s: Einträge bleiben nach dem Neuladen erhalten.</p>
+        <div class="tag-row"><span class="tag">localStorage</span><span class="tag">IndexedDB</span><span class="tag">persistent</span></div>
+        <div class="card">
+          <div class="demo-head"><h4>Mini-Notizbuch (persistent)</h4><span class="pill">live · nativ</span></div>
+          <div class="controls">
+            <input type="text" id="store-input" placeholder="Notiz eingeben …" style="flex:1;min-width:200px" />
+            <button class="btn" id="store-add">Speichern</button>
+            <button class="btn ghost" id="store-clear">Alles löschen</button>
+          </div>
+          <ul id="store-list" style="list-style:none;padding:0;margin:14px 0 0"></ul>
+          <div class="output" id="store-out" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VERLINKEN & TEILEN ===================== -->
+    <section class="section" id="sec-links">
+      <div class="container">
+        <h3>🔗 Verlinken, Teilen &amp; Zwischenablage</h3>
+        <p class="lead">Verweise auf andere Seiten sind das Fundament des Webs. Dazu kommen moderne
+          APIs zum Kopieren in die Zwischenablage und zum nativen Teilen.</p>
+        <div class="tag-row"><span class="tag">&lt;a&gt;</span><span class="tag">Clipboard API</span><span class="tag">Web Share API</span></div>
+        <div class="card grid-2">
+          <div>
+            <div class="demo-head"><h4>Verschiedene Link-Arten</h4></div>
+            <ul style="line-height:2">
+              <li><a href="#sec-intro">Interner Sprung</a> (Anker auf dieser Seite)</li>
+              <li><a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer">Externe Seite ↗</a> (neuer Tab, <code>rel="noopener"</code>)</li>
+              <li><a href="mailto:mail@example.com">E-Mail-Link</a> (<code>mailto:</code>)</li>
+              <li><a href="tel:+490000000">Telefon-Link</a> (<code>tel:</code>)</li>
+            </ul>
+          </div>
+          <div>
+            <div class="demo-head"><h4>Kopieren &amp; Teilen</h4><span class="pill">live</span></div>
+            <div class="controls">
+              <button class="btn" id="links-copy">📋 URL kopieren</button>
+              <button class="btn ghost" id="links-share">📤 Teilen</button>
+            </div>
+            <div class="output" id="links-out"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== WEB COMPONENTS ===================== -->
+    <section class="section" id="sec-webcomponent">
+      <div class="container">
+        <h3>🧩 Web Components – eigene HTML-Elemente</h3>
+        <p class="lead">Mit <strong>Custom Elements</strong> und <strong>Shadow DOM</strong> kann man eigene,
+          gekapselte HTML-Elemente bauen – wiederverwendbar wie native Tags. Unten ein selbst
+          definiertes <code>&lt;rating-stars&gt;</code>:</p>
+        <div class="tag-row"><span class="tag">customElements.define</span><span class="tag">Shadow DOM</span><span class="tag">CustomEvent</span></div>
+        <div class="card">
+          <div class="demo-head"><h4>&lt;rating-stars&gt;</h4><span class="pill">live · nativ</span></div>
+          <rating-stars id="wc-host" value="3"></rating-stars>
+          <div class="output" id="wc-out" style="margin-top:10px"></div>
+        </div>
+        <details class="code"><summary>Quellcode ansehen</summary>
+<pre><code>customElements.define("rating-stars", class extends HTMLElement {
+  constructor() { super(); this.attachShadow({ mode: "open" }); }
+  connectedCallback() { /* Sterne in this.shadowRoot rendern */ }
+});
+// Verwendung im HTML:
+&lt;rating-stars value="3"&gt;&lt;/rating-stars&gt;</code></pre></details>
+      </div>
+    </section>
+
     <!-- ===================== DATEISTRUKTUR ===================== -->
     <section class="section" id="sec-structure">
       <div class="container">
@@ -427,13 +579,17 @@ await lua.doString(userCode);</code></pre></details>
 │   └─ <span class="f">banner.png</span>        <span class="c"># eingebundenes Bild (Hero)</span>
 ├─ <span class="d">tools/</span>
 │   └─ <span class="f">make_logo.py</span>      <span class="c"># erzeugt banner.png (reine Python-Stdlib)</span>
-└─ <span class="d">docs/</span>
-    └─ <span class="f">TECHNOLOGIEN.md</span>    <span class="c"># Nachschlagewerk zu allen Technologien</span>
+├─ <span class="d">docs/</span>
+│   └─ <span class="f">TECHNOLOGIEN.md</span>    <span class="c"># Nachschlagewerk zu allen Technologien</span>
+├─ <span class="f">.nojekyll</span>             <span class="c"># GitHub Pages: Dateien 1:1 ausliefern</span>
+└─ <span class="d">.github/workflows/</span>
+    └─ <span class="f">pages.yml</span>         <span class="c"># Auto-Deploy zu GitHub Pages bei Push</span>
           </div>
-          <p class="note">Tipp: <code>index.html</code> einfach im Browser öffnen. Für die
-            <code>fetch()</code>-Demo (Markdown) am besten über einen lokalen Server starten,
-            z.&nbsp;B. <code>python3 -m http.server</code> und dann
-            <code>http://localhost:8000</code> aufrufen.</p>
+          <p class="note">Diese Seite ist eine reine statische Website – sie lässt sich direkt
+            auf jeden Webserver oder auf <strong>GitHub Pages</strong> deployen. Es ist kein Build und
+            kein Backend nötig; die <code>fetch()</code>-Demos funktionieren, sobald die Seite über
+            HTTP(S) ausgeliefert wird. Eine <code>.github/workflows/pages.yml</code> deployt
+            automatisch bei jedem Push auf <code>main</code>.</p>
         </div>
       </div>
     </section>

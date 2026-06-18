@@ -8,23 +8,31 @@ aller Kürze, lässt sie **live ausprobieren** und zeigt auf Wunsch den Quellcod
 bekommst du einen Überblick, welche Sprachen, Bibliotheken („Plugins“) und nativen
 Browser-Funktionen es inzwischen gibt – und wie man sie einbindet.
 
-## 🚀 Schnellstart
+## 🚀 Deployment
 
-Da eine Demo Dateien per `fetch()` nachlädt (Markdown), startest du am besten einen
-kleinen lokalen Webserver:
+Dies ist eine **rein statische Website** – kein Build, kein Backend. Sie läuft auf
+jedem Webserver und ist für **GitHub Pages** vorbereitet.
 
-```bash
-# im Projektordner
-python3 -m http.server 8000
-# dann im Browser öffnen:
-#   http://localhost:8000
-```
+### Variante A – GitHub Pages per Actions (empfohlen, automatisch)
 
-Alternativ funktioniert das meiste auch, wenn du `index.html` direkt im Browser
-öffnest. Für die Live-Demos (Python, Lua, 3D, Markdown …) wird eine
-**Internetverbindung** benötigt, weil die jeweiligen Bibliotheken von einem CDN
-geladen werden. Schlägt ein CDN fehl, zeigt nur die betroffene Kachel eine
-Hinweismeldung – der Rest der Seite bleibt nutzbar.
+1. Im Repository: **Settings → Pages → Build and deployment → Source: „GitHub Actions“**.
+2. Fertig. Der mitgelieferte Workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml)
+   deployt bei jedem Push auf `main` automatisch. Die Seite erscheint danach unter
+   `https://<dein-name>.github.io/html-showcase/`.
+
+### Variante B – GitHub Pages aus dem Branch
+
+**Settings → Pages → Source: „Deploy from a branch“ → Branch: `main` / `(root)`** auswählen.
+
+### Variante C – beliebiger Webserver
+
+Einfach den Ordnerinhalt hochladen (z. B. per FTP, Nginx, Apache, Netlify, Vercel …).
+
+> Die Live-Demos (Python, Lua, 3D, Markdown, API …) laden ihre Bibliotheken zur
+> Laufzeit von einem CDN und brauchen daher eine Internetverbindung im Browser.
+> Schlägt ein CDN fehl, zeigt nur die betroffene Kachel eine Hinweismeldung –
+> der Rest der Seite bleibt nutzbar. Die Datei `.nojekyll` sorgt dafür, dass
+> GitHub Pages alle Dateien unverändert ausliefert.
 
 ## 🧩 Was wird gezeigt?
 
@@ -41,6 +49,12 @@ Hinweismeldung – der Rest der Seite bleibt nutzbar.
 | 9 | 3D / WebGL | **Three.js** – rotierendes Ikosaeder | ✅ |
 | 10 | Web Audio | nativer Oszillator-Synthesizer | ✅ nativ |
 | 11 | SVG | Vektorgrafik + Animation **ganz ohne JavaScript** | ✅ |
+| 12 | Eingabe | Maus/Touch/Stift (**Pointer Events**) + Tastatur | ✅ nativ |
+| 13 | Sprachausgabe | **Web Speech API** (Text-to-Speech) | ✅ nativ |
+| 14 | Live-API | `fetch()` gegen die **GitHub-REST-API** | ✅ |
+| 15 | Datenbank | **localStorage** (persistent) + Hinweis IndexedDB | ✅ nativ |
+| 16 | Verlinken & Teilen | Links, **Clipboard API**, **Web Share API** | ✅ nativ |
+| 17 | Web Components | eigenes `<rating-stars>` mit **Shadow DOM** | ✅ nativ |
 
 ## 🗂️ Projektstruktur
 
@@ -59,8 +73,11 @@ html-showcase/
 │   └─ banner.png        # eingebundenes Bild (Hero-Banner)
 ├─ tools/
 │   └─ make_logo.py      # erzeugt banner.png – nur mit Python-Standardbibliothek
-└─ docs/
-    └─ TECHNOLOGIEN.md   # Nachschlagewerk zu allen Technologien
+├─ docs/
+│   └─ TECHNOLOGIEN.md   # Nachschlagewerk zu allen Technologien
+├─ .nojekyll             # GitHub Pages: Dateien unverändert ausliefern
+└─ .github/workflows/
+    └─ pages.yml         # Auto-Deploy zu GitHub Pages bei Push auf main
 ```
 
 ## 💡 Kernaussagen

@@ -42,10 +42,16 @@ Datei und stellt ihre Funktionen bereit.
 - **WebGL / WebGPU** – hardwarebeschleunigte Grafik
 - **Web Audio API** – Klangsynthese und -verarbeitung
 - **SVG** – Vektorgrafik direkt im Markup, animierbar per CSS/SMIL
-- **fetch()** – Daten/Dateien nachladen
+- **Pointer Events** – Maus, Touch und Stift in einer API (inkl. Druck, Multitouch)
+- **Keyboard Events** – Tastatureingaben & Shortcuts (`keydown`)
+- **Web Speech API** – Sprachausgabe (Text-to-Speech) und -erkennung
+- **fetch()** – Daten/Dateien von APIs nachladen
+- **localStorage / IndexedDB** – Daten dauerhaft im Browser speichern (Mini-Datenbank)
+- **Clipboard API / Web Share API** – Kopieren & natives Teilen
+- **Web Components** – eigene HTML-Elemente (`customElements`, Shadow DOM)
 - **IntersectionObserver** – Sichtbarkeit erkennen (hier fürs Lazy-Loading)
-- Weitere: WebSockets, WebRTC, Geolocation, IndexedDB, Service Worker (Offline),
-  Web Components, File System Access, WebXR (VR/AR) …
+- Weitere: WebSockets, WebRTC, Geolocation, Service Worker (Offline),
+  File System Access, WebXR (VR/AR), Notifications, Gamepad …
 
 ## Historische Plugins (heute überholt)
 
